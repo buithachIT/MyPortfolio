@@ -1,3 +1,5 @@
+// TODO: remove this shim once next-themes / Next.js guard against the broken
+// Node 25 `localStorage` global themselves (check after upgrading either).
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     // Node.js v25 adds a built-in `localStorage` global but without a valid

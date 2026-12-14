@@ -1,10 +1,8 @@
-"use client";
-
-import HeroSection from "@/components/homeSections/hero.component";
-import AboutSection from "@/components/homeSections/about.component";
-import SkillsSection from "@/components/homeSections/skill.component";
-import ExperienceSection from "@/components/homeSections/experience.component";
-import FooterSection from "@/components/homeSections/footer.component";
+import HeroSection from "@/components/homeSections/Hero";
+import AboutSection from "@/components/homeSections/About";
+import SkillsSection from "@/components/homeSections/Skills";
+import ExperienceSection from "@/components/homeSections/Experience";
+import FooterSection from "@/components/homeSections/Footer";
 
 export default function Home() {
   return (

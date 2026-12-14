@@ -59,18 +59,11 @@ const publicKey = "your_public_key"; // Thay bằng Public Key thực
 - Template có thể tùy chỉnh theo ý muốn
 - Có thể thêm validation và spam protection
 
-## Alternative: Resend
-
-Nếu muốn dùng Resend thay vì EmailJS:
-
-1. Cài đặt: `npm install resend`
-2. Đăng ký tại [Resend](https://resend.com/)
-3. Tạo API route trong `src/app/api/send/route.ts`
-4. Sử dụng Resend API thay vì EmailJS
-
 ## Security
 
-- Không commit API keys vào Git
-- Sử dụng environment variables
-- Thêm rate limiting nếu cần
-- Validate input data
+`NEXT_PUBLIC_EMAILJS_*` được nhúng vào JavaScript phía client nên ai cũng đọc được. Vì vậy cần bảo vệ ở dashboard EmailJS:
+
+- **Account → Security → Allowed domains**: chỉ cho phép domain production của portfolio (và `localhost` khi dev).
+- Bật **reCAPTCHA** hoặc giới hạn rate trong dashboard để tránh spam.
+- Không commit `.env*` vào Git (đã được `.gitignore`).
+- Nếu sau này cần gửi mail từ server (ví dụ Resend), tạo API route riêng và giữ API key ở server.

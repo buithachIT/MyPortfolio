@@ -2,69 +2,94 @@
 
 import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
+import { PROFILE } from "@/consts/profile";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Volume2, Rss, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const { language } = useLanguage();
   const t = translations[language];
 
+  const links = [
+    { href: "/", label: t.nav.home },
+    { href: "/projects", label: t.nav.projects },
+    { href: "/contact", label: t.nav.contact },
+  ];
+
+  // Close the mobile menu on outside click / Escape.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setIsMenuOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMenuOpen]);
+
   return (
-    <header className="sticky min-h-20 bg-[#a3d9ff] dark:bg-dusk-gradient w-full top-0 z-50 md:pr-40 md:pl-40 mx-auto pb-15 flex items-center justify-between px-6 md:py-2 snap-start">
+    <header
+      ref={headerRef}
+      className="sticky min-h-20 bg-[#a3d9ff] dark:bg-dusk-gradient w-full top-0 z-50 md:pr-40 md:pl-40 mx-auto flex items-center justify-between px-6 md:py-2"
+    >
       <Link
         href="/"
-        className="text-3xl font-bold select-none flex items-center gap-2"
+        className="text-3xl font-bold select-none flex items-center gap-2 text-blue-700 dark:text-blue-400"
       >
-        <span className="text-blue-500">Công</span>
-        <span className="text-blue-500">Thạch</span>
+        <span>Công</span>
+        <span>Thạch</span>
       </Link>
 
-      <nav className="hidden md:flex gap-6 text-md font-medium text-black dark:text-white">
-        <Link
-          href="/"
-          className={`hover:text-primary transition ${
-            pathname === "/" ? "text-primary" : ""
-          }`}
-        >
-          {t.nav.home}
-        </Link>
-        <Link
-          href="/projects"
-          className={`hover:text-primary transition ${
-            pathname === "/projects" ? "text-primary" : ""
-          }`}
-        >
-          {t.nav.projects}
-        </Link>
-        <Link
-          href="/contact"
-          className={`hover:text-primary transition ${
-            pathname === "/contact" ? "text-primary" : ""
-          }`}
-        >
-          {t.nav.contact}
-        </Link>
+      <nav
+        aria-label={t.a11y.mainNav}
+        className="hidden md:flex gap-6 text-md font-medium text-black dark:text-white"
+      >
+        {links.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={pathname === href ? "page" : undefined}
+            className={`hover:text-primary transition ${
+              pathname === href
+                ? "text-sky-800 dark:text-primary underline underline-offset-4"
+                : ""
+            }`}
+          >
+            {label}
+          </Link>
+        ))}
       </nav>
 
       <div className="flex items-center gap-4 text-black dark:text-white">
-        <LanguageToggle />
-        <ThemeToggle />
+        <div className="hidden md:flex items-center gap-4">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
         <a
+          href={PROFILE.github}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={t.a11y.profile}
           className="hidden md:block"
         >
           <Image
-            src="/chongcam.png"
-            alt="Avatar"
+            src={PROFILE.avatar}
+            alt=""
             width={36}
             height={36}
             className="rounded-full border-2 border-primary shadow hover:scale-105 transition-transform"
@@ -72,8 +97,12 @@ export default function Navbar() {
           />
         </a>
         <button
-          className="md:hidden hover:opacity-80"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          type="button"
+          className="md:hidden hover:opacity-80 p-1"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={isMenuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -82,57 +111,35 @@ export default function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 right-0 bg-[#a3d9ff] dark:bg-dusk-gradient md:hidden"
+            className="absolute top-full left-0 right-0 bg-[#a3d9ff] dark:bg-dusk-gradient md:hidden shadow-lg"
           >
-            <nav className="flex flex-col p-4 space-y-4">
-              <Link
-                href="/"
-                className={`text-lg font-medium hover:text-primary transition ${
-                  pathname === "/"
-                    ? "text-primary"
-                    : "text-black dark:text-white"
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t.nav.home}
-              </Link>
-              <Link
-                href="/projects"
-                className={`text-lg font-medium hover:text-primary transition ${
-                  pathname === "/projects"
-                    ? "text-primary"
-                    : "text-black dark:text-white"
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t.nav.projects}
-              </Link>
-              <Link
-                href="/contact"
-                className={`text-lg font-medium hover:text-primary transition ${
-                  pathname === "/contact"
-                    ? "text-primary"
-                    : "text-black dark:text-white"
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t.nav.contact}
-              </Link>
-              <div className="flex gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                <button className="hover:opacity-80">
-                  <Search size={20} />
-                </button>
-                <button className="hover:opacity-80">
-                  <Volume2 size={20} />
-                </button>
+            <nav
+              aria-label={t.a11y.mainNav}
+              className="flex flex-col p-4 space-y-4"
+            >
+              {links.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  className={`text-lg font-medium hover:text-primary transition ${
+                    pathname === href
+                      ? "text-sky-800 dark:text-primary"
+                      : "text-black dark:text-white"
+                  }`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {label}
+                </Link>
+              ))}
+              <div className="flex gap-4 pt-4 border-t border-black/10 dark:border-white/20 text-black dark:text-white">
                 <LanguageToggle />
-                <button className="hover:opacity-80">
-                  <Rss size={20} />
-                </button>
+                <ThemeToggle />
               </div>
             </nav>
           </motion.div>

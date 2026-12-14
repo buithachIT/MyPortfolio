@@ -6,6 +6,23 @@ import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import Image from "next/image";
 import { FaGithub, FaHandshake, FaFacebook } from "react-icons/fa";
+import { Fragment } from "react";
+import { PROFILE } from "@/consts/profile";
+
+/** Renders the small subset of markup used in translations (<br/>, <strong>) without innerHTML. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(<br\s*\/?>|<strong>.*?<\/strong>)/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (/^<br/.test(part)) return <br key={i} />;
+        const bold = part.match(/^<strong>(.*)<\/strong>$/);
+        if (bold) return <strong key={i}>{bold[1]}</strong>;
+        return <Fragment key={i}>{part.replace(/\s*\n\s*/g, " ")}</Fragment>;
+      })}
+    </>
+  );
+}
 
 export default function AboutSection() {
   const { language } = useLanguage();
@@ -35,21 +52,26 @@ export default function AboutSection() {
         <p className="text-primary font-semibold">Fullstack Developer</p>
         <div className="flex gap-3 mt-2">
           <a
-            href="mailto:buithach.it@gmail.com"
+            href={`mailto:${PROFILE.email}`}
+            aria-label="Email"
             className="text-primary hover:underline"
           >
             <Mail size={20} />
           </a>
           <a
-            href="https://github.com/buithachIT"
+            href={PROFILE.github}
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
             className="text-primary hover:underline"
           >
             <FaGithub size={20} />
           </a>
           <a
-            href="https://www.facebook.com/3110607TH/"
+            href={PROFILE.facebook}
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
             className="text-primary hover:underline"
           >
             <FaFacebook size={20} />
@@ -64,9 +86,7 @@ export default function AboutSection() {
         className="text-lg text-gray-700 dark:text-gray-300"
       >
         <p>
-          {t.about.description.split("\n").map((line, idx) => (
-            <span key={idx} dangerouslySetInnerHTML={{ __html: line }} />
-          ))}
+          <RichText text={t.about.description} />
         </p>
         <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-2 rounded font-medium mt-4">
           <span className="flex-shrink-0">

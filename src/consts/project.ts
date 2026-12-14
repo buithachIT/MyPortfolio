@@ -1,4 +1,15 @@
-export const projects = [
+export interface Project {
+  title: string;
+  image: string;
+  description: string;
+  tech: string[];
+  demo?: string;
+  github?: string;
+  features?: string[];
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
   {
     title: "Conte Interior - Furniture & Design Showcase",
     image: "/images/projects/conte.png",
@@ -14,6 +25,7 @@ export const projects = [
       "VPS Hosting",
     ],
     demo: "https://conte.vn/",
+    featured: true,
     features: [
       "Premium UI/UX Design",
       "High Performance & SEO Optimized",
@@ -28,6 +40,7 @@ export const projects = [
     description:
       "A comprehensive management platform for HTX Van tai 9. Developed modules for personnel management, financial cash flow tracking, and vehicle loan timelines to digitize traditional manual logistics workflows.",
     tech: ["React.js", "TypeScript", "Ant Design", "Python"],
+    featured: true,
     features: [
       "Personnel Management",
       "Financial Cash Flow Tracking",

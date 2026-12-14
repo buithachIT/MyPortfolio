@@ -1,9 +1,11 @@
-'use client';
+import type { Metadata } from "next";
+import Contact from "@/components/contact/Contact";
 
-import Contact from '@/components/contact/contact';
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Get in touch with Bùi Công Thạch",
+};
 
 export default function ContactPage() {
-    return (
-        <Contact />
-    );
-} 
+  return <Contact />;
+}

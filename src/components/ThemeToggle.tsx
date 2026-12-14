@@ -1,35 +1,27 @@
-'use client';
+"use client";
 
-import { useTheme } from 'next-themes';
-import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
-
-// Dynamically import icons
-const Sun = dynamic(() => import('lucide-react').then(mod => mod.Sun), { ssr: false });
-const Moon = dynamic(() => import('lucide-react').then(mod => mod.Moon), { ssr: false });
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 
 export default function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const { language } = useLanguage();
+  const t = translations[language];
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
-    if (!mounted) {
-        return (
-            <button className="hover:opacity-80">
-                <Sun size={18} />
-            </button>
-        );
-    }
-
-    return (
-        <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="hover:opacity-80"
-        >
-            {theme === 'dark' ? <Sun size={18} className='text-yellow-500 dark:text-yellow-300' /> : <Moon size={18} />}
-        </button>
-    );
-} 
+  // Both icons are in the markup; CSS (`dark:`) picks the visible one,
+  // so there is no hydration mismatch and no flash.
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="hover:opacity-80 p-1"
+      aria-label={resolvedTheme === "dark" ? t.a11y.toLight : t.a11y.toDark}
+      title={resolvedTheme === "dark" ? t.a11y.toLight : t.a11y.toDark}
+    >
+      <Sun size={18} className="hidden dark:block text-yellow-300" />
+      <Moon size={18} className="block dark:hidden" />
+    </button>
+  );
+}

@@ -1,6 +1,6 @@
 # Portfolio Website
 
-A modern, responsive portfolio website built with Next.js 14, TypeScript, and Tailwind CSS.
+A modern, responsive portfolio website built with Next.js 15, TypeScript, and Tailwind CSS.
 
 ## Features
 
@@ -13,7 +13,7 @@ A modern, responsive portfolio website built with Next.js 14, TypeScript, and Ta
 
 ## Tech Stack
 
-- **Framework:** Next.js 14
+- **Framework:** Next.js 15
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Animations:** Framer Motion

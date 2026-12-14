@@ -1,55 +1,54 @@
 "use client";
 
 import { projects } from "@/consts/project";
+import { PROFILE } from "@/consts/profile";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 
-const GITHUB_PROFILE = {
-  username: "buithachIT",
-  name: "Bùi Công Thạch",
-  avatar: "./chongcam.png",
-  url: "https://github.com/buithachIT",
-  bio: "Frontend Developer | Coding Enthusiast",
-};
-
 export default function Projects() {
+  const { language } = useLanguage();
+  const t = translations[language].projects;
+
   return (
     <section
       id="projects"
       className="min-h-screen bg-gradient-to-b from-[#f9fafb] to-[#e0e7ef] dark:from-darkbg dark:to-[#22223b] py-20 px-6"
     >
-      w{" "}
       <div className="flex flex-col items-center mb-10">
         <Image
-          src={GITHUB_PROFILE.avatar}
-          alt={GITHUB_PROFILE.username}
+          src={PROFILE.avatar}
+          alt={PROFILE.username}
           width={80}
           height={80}
           className="rounded-full border-4 border-primary shadow-lg mb-3"
         />
         <div className="text-lg font-semibold text-black dark:text-white">
-          {GITHUB_PROFILE.name}{" "}
-          <span className="text-primary">@{GITHUB_PROFILE.username}</span>
+          {PROFILE.name}{" "}
+          <span className="text-primary">@{PROFILE.username}</span>
         </div>
         <div className="text-gray-600 dark:text-gray-300 text-sm mb-2">
-          {GITHUB_PROFILE.bio}
+          {t.bio}
         </div>
         <a
-          href={GITHUB_PROFILE.url}
+          href={PROFILE.github}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-4 py-1.5 bg-black text-white rounded hover:bg-primary transition text-sm font-medium shadow"
         >
-          <FaGithub size={18} /> View GitHub
+          <FaGithub size={18} aria-hidden="true" /> {t.viewGithub}
         </a>
       </div>
       <h2 className="text-3xl md:text-4xl font-bold text-center text-black dark:text-darktext mb-12">
-        Featured <span className="text-primary">Projects</span>
+        {t.featuredTitle}{" "}
+        <span className="text-sky-700 dark:text-primary">
+          {t.featuredHighlight}
+        </span>
       </h2>
       <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
-        Explore my latest projects showcasing modern web development
-        technologies and creative solutions
+        {t.intro}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
         {projects.map((project, idx) => (
@@ -72,10 +71,10 @@ export default function Projects() {
               }}
             >
               <div className="h-48 w-full overflow-hidden bg-[#2563eb] flex items-center justify-center relative">
-                {(idx === 0 || idx === 1) && (
+                {project.featured && (
                   <div className="absolute top-3 left-3 z-10">
                     <span className="px-2 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full shadow-lg">
-                      FEATURED
+                      {t.featuredBadge}
                     </span>
                   </div>
                 )}
@@ -100,7 +99,7 @@ export default function Projects() {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded font-medium"
+                      className="px-2 py-0.5 bg-primary/10 text-sky-800 dark:text-primary text-xs rounded font-medium"
                     >
                       {t}
                     </span>
@@ -109,7 +108,7 @@ export default function Projects() {
                 {project.features && (
                   <div className="mb-3">
                     <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                      Key Features:
+                      {t.keyFeatures}
                     </h4>
                     <div className="flex flex-wrap gap-1">
                       {project.features.map((feature) => (
@@ -129,19 +128,21 @@ export default function Projects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1 bg-primary text-white rounded hover:bg-primary/80 transition text-xs font-semibold shadow"
+                      className="px-3 py-1 bg-sky-700 text-white rounded hover:bg-sky-800 transition text-xs font-semibold shadow"
                     >
-                      Live Demo
+                      {t.liveDemo}
                     </a>
                   )}
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1 border border-primary text-primary rounded hover:bg-primary hover:text-white transition text-xs font-semibold"
-                  >
-                    GitHub
-                  </a>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1 border border-primary text-primary rounded hover:bg-primary hover:text-white transition text-xs font-semibold"
+                    >
+                      {t.github}
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

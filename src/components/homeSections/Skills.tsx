@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 import { motion } from "framer-motion";
 import type { ReactElement } from "react";
 import {
@@ -103,13 +105,19 @@ const groups: { title: string; items: Skill[] }[] = [
 ];
 
 export default function SkillsSection() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section
       id="skills"
-      className="snap-start bg-[#f9fafb] dark:bg-darkbg py-20 px-6 overflow-hidden"
+      className="bg-[#f9fafb] dark:bg-darkbg py-20 px-6 overflow-hidden"
     >
       <h2 className="text-3xl md:text-4xl font-bold text-center text-black dark:text-darktext mb-12">
-        My <span className="text-primary">Skills & Tools</span>
+        {t.skills.heading}{" "}
+        <span className="text-sky-700 dark:text-primary">
+          {t.skills.headingHighlight}
+        </span>
       </h2>
 
       <div className="max-w-5xl mx-auto space-y-12">
@@ -140,8 +148,6 @@ export default function SkillsSection() {
                   }}
                   className="transform-gpu bg-white dark:bg-darkbg border border-gray-200 dark:border-darktextSecondary rounded-lg p-4 text-center shadow hover:shadow-lg dark:hover:shadow-[0_8px_24px_rgba(255,255,255,0.12)] transition-shadow duration-200"
                   style={{ willChange: "transform" }}
-                  role="listitem"
-                  aria-label={skill.name}
                 >
                   <div className="flex items-center justify-center text-2xl md:text-3xl mb-2">
                     {skill.icon}
@@ -157,7 +163,7 @@ export default function SkillsSection() {
       </div>
 
       <p className="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
-        Always learning. Always growing. 🌱
+        {t.skills.footnote}
       </p>
     </section>
   );

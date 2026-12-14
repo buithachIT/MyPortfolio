@@ -2,21 +2,11 @@
 const nextConfig = {
   output: "standalone",
   images: {
-    domains: ["placehold.co", "raw.githubusercontent.com", "github.com"],
-    unoptimized: true,
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          {
-            key: "Access-Control-Allow-Origin",
-            value: "*",
-          },
-        ],
-      },
-    ];
+    remotePatterns: [
+      { protocol: "https", hostname: "placehold.co" },
+      { protocol: "https", hostname: "raw.githubusercontent.com" },
+      { protocol: "https", hostname: "github.com" },
+    ],
   },
 };
 
