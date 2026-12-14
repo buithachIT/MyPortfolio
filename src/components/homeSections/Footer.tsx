@@ -1,5 +1,9 @@
 "use client";
 
+import { CONTAINER } from "@/consts/layout";
+
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 import { PROFILE } from "@/consts/profile";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
@@ -16,12 +20,15 @@ const links = [
 ];
 
 export default function FooterSection() {
+  const { language } = useLanguage();
+  const t = translations[language];
   return (
     <footer className="bg-white dark:bg-darkbg py-8">
-      <div className="container mx-auto px-4">
+      <div className={CONTAINER}>
         <div className="flex flex-col items-center">
           <p className="text-gray-600 dark:text-gray-300 mb-4">
-            &copy; {new Date().getFullYear()} Công Thạch. All rights reserved.
+            &copy; {new Date().getFullYear()} {t.brand.logo}. All rights
+            reserved.
           </p>
           <div className="flex gap-4">
             {links.map(({ href, label, Icon, external }) => (

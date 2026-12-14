@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTAINER } from "@/consts/layout";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { PROFILE } from "@/consts/profile";
@@ -94,7 +96,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f9fafb] to-[#e0e7ef] dark:from-darkbg dark:to-[#22223b] py-20">
-      <div className="container mx-auto px-4">
+      <div className={CONTAINER}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,7 +114,7 @@ const Contact = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}

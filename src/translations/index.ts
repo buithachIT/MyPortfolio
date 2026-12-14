@@ -3,6 +3,7 @@ export const translations = {
     dark: "#18181b",
     darktext: "#f4f4f5",
     darktextSecondary: "#a1a1aa",
+    brand: { short: "Thạch", logo: "Công Thạch" },
     nav: {
       home: "Trang chủ",
       projects: "Dự án",
@@ -116,6 +117,7 @@ export const translations = {
     dark: "#18181b",
     darktext: "#f4f4f5",
     darktextSecondary: "#a1a1aa",
+    brand: { short: "Nas", logo: "Nas" },
     nav: {
       home: "Home",
       projects: "Projects",
@@ -131,7 +133,7 @@ export const translations = {
     },
     about: {
       title: "Hi, I'm",
-      titleHighlight: "Bui Cong Thach",
+      titleHighlight: "Nas (Bui Cong Thach)",
       titleEnd: "",
       description: `<strong>I’m</strong> a Fullstack Developer focused on delivering end-to-end web products, from UX-friendly interfaces to reliable backend systems and production deployment.<br/>
     I work with React, Next.js, TypeScript, Node.js, Express, PostgreSQL/MongoDB, plus modern workflows such as GitHub Actions and Docker.<br/>

@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTAINER } from "@/consts/layout";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { motion } from "framer-motion";
@@ -31,22 +33,29 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative justify-between max-w-5xl mx-auto px-8 lg:px-0 py-16 flex flex-col md:flex-row items-center gap-20 md:gap-10 lg:gap-20 overflow-hidden"
+      className={`${CONTAINER} relative justify-between py-16 flex flex-col md:flex-row items-center gap-20 md:gap-10 lg:gap-20 overflow-hidden`}
     >
       <motion.div
         initial={{ opacity: 0, x: -40 }}
         whileInView={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6 }}
-        className="flex flex-col items-center gap-3"
+        className="flex w-full shrink-0 flex-col items-center gap-3 text-center md:w-[300px]"
       >
-        <Image
-          src="/me.png"
-          width={300}
-          height={350}
-          alt="Avatar"
-          className="rounded-full border-4 border-primary shadow-lg hover:scale-105 transition-transform"
-        />
-        <h2 className="text-2xl font-bold mt-2 text-dark dark:text-darktext">
+        <div className="group relative">
+          {/* Offset outline behind the photo */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary/60 transition-transform duration-300 group-hover:translate-x-4 group-hover:translate-y-4"
+          />
+          <Image
+            src="/me.png"
+            width={300}
+            height={375}
+            alt="Avatar"
+            className="relative aspect-[4/5] w-[260px] rounded-3xl object-cover object-top shadow-xl md:w-[280px]"
+          />
+        </div>
+        <h2 className="mt-5 text-balance text-2xl font-bold text-dark dark:text-darktext">
           {t.about.titleHighlight}
         </h2>
         <p className="text-primary font-semibold">Fullstack Developer</p>

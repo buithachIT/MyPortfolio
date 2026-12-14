@@ -24,7 +24,7 @@ export default function HeroSection() {
         {/* Decorative plane: only on wide screens, positioned relative to the section */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute left-[55%] bottom-64"
+          className="hidden lg:block absolute right-[6%] top-24"
         >
           <Image src="/maybay.png" alt="" width={100} height={100} />
         </div>
@@ -38,7 +38,9 @@ export default function HeroSection() {
           >
             <h1 className="text-3xl md:text-4xl font-bold text-black dark:text-darktext">
               {t.hero.greeting}{" "}
-              <span className="text-sky-700 dark:text-primary">Thạch</span>
+              <span className="font-script text-5xl md:text-6xl align-middle text-sky-800 dark:text-primary">
+                {t.brand.short}
+              </span>
               <span
                 className="inline-block ml-2 align-middle"
                 aria-hidden="true"

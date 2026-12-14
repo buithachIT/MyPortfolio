@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Dancing_Script, Outfit } from "next/font/google";
 import { cookies } from "next/headers";
 import { ThemeProvider } from "next-themes";
 import "../styles/global.css";
@@ -17,6 +17,12 @@ const outfit = Outfit({
   variable: "--font-outfit",
 });
 
+const script = Dancing_Script({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["600"],
+  variable: "--font-script",
+});
+
 const TITLE = `Portfolio - ${PROFILE.name}`;
 const DESCRIPTION = "Portfolio cá nhân - Fullstack Developer, UI/UX Enthusiast";
 
@@ -24,19 +30,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: TITLE, template: `%s | ${PROFILE.name}` },
   description: DESCRIPTION,
-  icons: { icon: "/favicon.png" },
+  icons: { icon: "/logo-round.png", apple: "/logo-round.png" },
   openGraph: {
     type: "website",
     title: TITLE,
     description: DESCRIPTION,
     siteName: TITLE,
-    images: [{ url: "/me.png", alt: PROFILE.name }],
+    images: [{ url: "/logo-round.png", alt: PROFILE.name }],
   },
   twitter: {
     card: "summary",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/me.png"],
+    images: ["/logo-round.png"],
   },
 };
 
@@ -60,7 +66,7 @@ export default async function RootLayout({
   return (
     <html lang={language === "vn" ? "vi" : "en"} suppressHydrationWarning>
       <body
-        className={`${outfit.variable} font-sans antialiased bg-white text-black dark:bg-darkbg dark:text-darktext`}
+        className={`${outfit.variable} ${script.variable} font-sans antialiased bg-white text-black dark:bg-darkbg dark:text-darktext`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider initialLanguage={language}>

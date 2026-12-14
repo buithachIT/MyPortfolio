@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTAINER } from "@/consts/layout";
+
 import { projects } from "@/consts/project";
 import { PROFILE } from "@/consts/profile";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -15,7 +17,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen bg-gradient-to-b from-[#f9fafb] to-[#e0e7ef] dark:from-darkbg dark:to-[#22223b] py-20 px-6"
+      className="min-h-screen bg-gradient-to-b from-[#f9fafb] to-[#e0e7ef] dark:from-darkbg dark:to-[#22223b] py-20"
     >
       <div className="flex flex-col items-center mb-10">
         <Image
@@ -41,16 +43,18 @@ export default function Projects() {
           <FaGithub size={18} aria-hidden="true" /> {t.viewGithub}
         </a>
       </div>
-      <h2 className="text-3xl md:text-4xl font-bold text-center text-black dark:text-darktext mb-12">
+      <h2
+        className={`${CONTAINER} text-4xl md:text-5xl font-bold text-center text-black dark:text-darktext mb-12`}
+      >
         {t.featuredTitle}{" "}
         <span className="text-sky-700 dark:text-primary">
           {t.featuredHighlight}
         </span>
       </h2>
-      <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
+      <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto px-4">
         {t.intro}
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <div className={`${CONTAINER} grid grid-cols-1 md:grid-cols-2 gap-8`}>
         {projects.map((project, idx) => (
           <motion.div
             key={project.title}

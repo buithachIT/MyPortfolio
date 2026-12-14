@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTAINER } from "@/consts/layout";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { motion } from "framer-motion";
@@ -111,16 +113,18 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="bg-[#f9fafb] dark:bg-darkbg py-20 px-6 overflow-hidden"
+      className="bg-[#f9fafb] dark:bg-darkbg py-20 overflow-hidden"
     >
-      <h2 className="text-3xl md:text-4xl font-bold text-center text-black dark:text-darktext mb-12">
+      <h2
+        className={`${CONTAINER} text-4xl md:text-5xl font-bold text-center text-black dark:text-darktext mb-12`}
+      >
         {t.skills.heading}{" "}
         <span className="text-sky-700 dark:text-primary">
           {t.skills.headingHighlight}
         </span>
       </h2>
 
-      <div className="max-w-5xl mx-auto space-y-12">
+      <div className={`${CONTAINER} space-y-12`}>
         {groups.map((group) => (
           <motion.div
             key={group.title}

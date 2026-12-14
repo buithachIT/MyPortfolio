@@ -16,6 +16,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-outfit)", "sans-serif"],
+        script: ["var(--font-script)", "cursive"],
       },
     },
   },
