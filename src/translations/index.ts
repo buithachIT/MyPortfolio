@@ -12,23 +12,32 @@ export const translations = {
     hero: {
       greeting: "Xin chào, mình là",
       role: "Fullstack Developer",
-      from: "đến từ: SGU",
       skills: "Kỹ năng",
       experience: "Kinh nghiệm",
       contact: "Liên hệ",
     },
     about: {
-      title: "Xin chào, Tôi là",
+      heading: "Về",
+      headingHighlight: "mình",
       titleHighlight: "Bùi Công Thạch",
-      titleEnd: "",
-      description: `Mình là Fullstack Developer, tập trung xây dựng sản phẩm web end-to-end từ UI/UX, API cho tới database và triển khai production.<br/>
-    Có kinh nghiệm với React, Next.js, TypeScript, Node.js, Express, PostgreSQL/MongoDB và các workflow hiện đại như GitHub Actions, Docker.<br/>
-    Mình ưu tiên clean architecture, tối ưu hiệu năng, bảo mật cơ bản và trải nghiệm người dùng mượt mà trên mọi thiết bị.<br/>
-<br/>
-    Ngoài code, mình thích làm việc nhóm, chia sẻ kiến thức và thích nghi nhanh với môi trường mới.<br/>
-<br/>
-📩 Liên hệ với mình qua email hoặc các mạng xã hội bên dưới!
-`,
+      intro:
+        "Mình là Fullstack Developer, tập trung xây dựng sản phẩm web end-to-end: từ UI/UX, API cho tới database và triển khai production.",
+      highlights: [
+        {
+          title: "Công nghệ",
+          text: "React, Next.js, TypeScript, Node.js, Express, PostgreSQL/MongoDB cùng GitHub Actions và Docker.",
+        },
+        {
+          title: "Cách làm việc",
+          text: "Ưu tiên clean architecture, tối ưu hiệu năng, bảo mật cơ bản và trải nghiệm mượt mà trên mọi thiết bị.",
+        },
+        {
+          title: "Làm việc nhóm",
+          text: "Thích làm việc nhóm, chia sẻ kiến thức và thích nghi nhanh với môi trường mới.",
+        },
+      ],
+      softSkills: ["Hòa đồng", "Thích nghi nhanh"],
+      cta: "Liên hệ với mình",
     },
     skills: {
       heading: "Kỹ năng &",
@@ -102,6 +111,9 @@ export const translations = {
       pause: "Tắt nhạc",
     },
     experience: {
+      heading: "Kinh nghiệm",
+      headingHighlight: "làm việc",
+      current: "Hiện tại",
       title: "Kinh nghiệm làm việc",
       subtitle: "Hành trình chuyên môn và những thành tựu của tôi",
       viewMore: "Xem thêm",
@@ -126,22 +138,32 @@ export const translations = {
     hero: {
       greeting: "Hi, I am",
       role: "Fullstack Developer",
-      from: "come from: SGU",
       skills: "My Skills",
       experience: "Experience",
       contact: "Contact",
     },
     about: {
-      title: "Hi, I'm",
+      heading: "About",
+      headingHighlight: "me",
       titleHighlight: "Nas (Bui Cong Thach)",
-      titleEnd: "",
-      description: `<strong>I’m</strong> a Fullstack Developer focused on delivering end-to-end web products, from UX-friendly interfaces to reliable backend systems and production deployment.<br/>
-    I work with React, Next.js, TypeScript, Node.js, Express, PostgreSQL/MongoDB, plus modern workflows such as GitHub Actions and Docker.<br/>
-    I care about clean architecture, performance optimization, practical security, and smooth user experience across devices.<br/>
-<br/>
-    I also enjoy collaboration, knowledge sharing, and adapting quickly in new environments.
-<br/><br/>
-<strong>Feel free</strong> to contact me via email or through the social networks below!`,
+      intro:
+        "I'm a Fullstack Developer focused on delivering end-to-end web products: from UX-friendly interfaces to reliable backend systems and production deployment.",
+      highlights: [
+        {
+          title: "Tech stack",
+          text: "React, Next.js, TypeScript, Node.js, Express, PostgreSQL/MongoDB, plus GitHub Actions and Docker.",
+        },
+        {
+          title: "How I work",
+          text: "Clean architecture, performance optimization, practical security and a smooth experience across devices.",
+        },
+        {
+          title: "Teamwork",
+          text: "Collaboration, knowledge sharing and adapting quickly in new environments.",
+        },
+      ],
+      softSkills: ["Sociable", "Adaptable"],
+      cta: "Get in touch",
     },
     skills: {
       heading: "My",
@@ -216,6 +238,9 @@ export const translations = {
       pause: "Pause music",
     },
     experience: {
+      heading: "My",
+      headingHighlight: "Experience",
+      current: "Current",
       title: "Work Experience",
       subtitle: "My professional journey and achievements",
       viewMore: "View More",

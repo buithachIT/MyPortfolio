@@ -28,28 +28,12 @@ import {
   SiPython,
 } from "react-icons/si";
 
-const containerVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      when: "beforeChildren",
-      staggerChildren: 0.05,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0 },
-};
-
 type Skill = { name: string; icon: ReactElement };
+type GroupKey = "frontend" | "backend" | "tools";
 
-const groups: { title: string; items: Skill[] }[] = [
+const groups: { key: GroupKey; title: string; items: Skill[] }[] = [
   {
+    key: "frontend",
     title: "Frontend",
     items: [
       {
@@ -67,6 +51,7 @@ const groups: { title: string; items: Skill[] }[] = [
     ],
   },
   {
+    key: "backend",
     title: "Backend",
     items: [
       { name: "Node.js / NestJS", icon: <SiNestjs className="text-red-600" /> },
@@ -91,6 +76,7 @@ const groups: { title: string; items: Skill[] }[] = [
     ],
   },
   {
+    key: "tools",
     title: "Tools & DevOps",
     items: [
       { name: "Docker", icon: <SiDocker className="text-blue-500" /> },
@@ -113,62 +99,52 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="bg-[#f9fafb] dark:bg-darkbg py-20 overflow-hidden"
+      className="overflow-hidden bg-[#f9fafb] py-20 dark:bg-darkbg"
     >
-      <h2
-        className={`${CONTAINER} text-4xl md:text-5xl font-bold text-center text-black dark:text-darktext mb-12`}
-      >
-        {t.skills.heading}{" "}
-        <span className="text-sky-700 dark:text-primary">
-          {t.skills.headingHighlight}
-        </span>
-      </h2>
+      <div className={CONTAINER}>
+        <h2 className="mb-3 text-center text-4xl font-bold text-black md:text-5xl dark:text-darktext">
+          {t.skills.heading}{" "}
+          <span className="text-sky-700 dark:text-primary">
+            {t.skills.headingHighlight}
+          </span>
+        </h2>
+        <p className="mx-auto mb-14 max-w-xl text-center text-gray-600 dark:text-gray-400">
+          {t.skills.subtitle}
+        </p>
 
-      <div className={`${CONTAINER} space-y-12`}>
-        {groups.map((group) => (
-          <motion.div
-            key={group.title}
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-          >
-            <h3 className="text-xl md:text-2xl font-semibold mb-5 text-gray-900 dark:text-gray-100">
-              {group.title}
-            </h3>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {group.items.map((skill) => (
-                <motion.div
-                  key={skill.name}
-                  variants={itemVariants}
-                  whileHover={{ y: -3, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 320,
-                    damping: 24,
-                    mass: 0.6,
-                  }}
-                  className="transform-gpu bg-white dark:bg-darkbg border border-gray-200 dark:border-darktextSecondary rounded-lg p-4 text-center shadow hover:shadow-lg dark:hover:shadow-[0_8px_24px_rgba(255,255,255,0.12)] transition-shadow duration-200"
-                  style={{ willChange: "transform" }}
-                >
-                  <div className="flex items-center justify-center text-2xl md:text-3xl mb-2">
-                    {skill.icon}
-                  </div>
-                  <p className="text-sm md:text-base font-medium text-gray-800 dark:text-gray-100">
+        <div className="grid gap-x-12 gap-y-10 md:grid-cols-3">
+          {groups.map((group, index) => (
+            <motion.div
+              key={group.key}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+            >
+              <h3 className="border-b-2 border-gray-900 pb-3 text-sm font-semibold uppercase tracking-widest text-gray-900 dark:border-gray-100 dark:text-gray-100">
+                {group.key === "tools" ? group.title : t.skills[group.key]}
+              </h3>
+              <ul>
+                {group.items.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className="flex items-center gap-3 border-b border-gray-200 py-3 text-lg text-gray-800 transition-colors hover:text-sky-700 dark:border-darkborder dark:text-gray-200 dark:hover:text-primary"
+                  >
+                    <span className="text-xl" aria-hidden="true">
+                      {skill.icon}
+                    </span>
                     {skill.name}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
 
-      <p className="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
-        {t.skills.footnote}
-      </p>
+        <p className="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+          {t.skills.footnote}
+        </p>
+      </div>
     </section>
   );
 }

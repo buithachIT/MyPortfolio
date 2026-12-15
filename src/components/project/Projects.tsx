@@ -1,12 +1,12 @@
 "use client";
 
 import { CONTAINER } from "@/consts/layout";
-
 import { projects } from "@/consts/project";
 import { PROFILE } from "@/consts/profile";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { motion } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 
@@ -17,141 +17,137 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen bg-gradient-to-b from-[#f9fafb] to-[#e0e7ef] dark:from-darkbg dark:to-[#22223b] py-20"
+      className="min-h-screen bg-[#f9fafb] py-20 dark:bg-darkbg"
     >
-      <div className="flex flex-col items-center mb-10">
-        <Image
-          src={PROFILE.avatar}
-          alt={PROFILE.username}
-          width={80}
-          height={80}
-          className="rounded-full border-4 border-primary shadow-lg mb-3"
-        />
-        <div className="text-lg font-semibold text-black dark:text-white">
-          {PROFILE.name}{" "}
-          <span className="text-primary">@{PROFILE.username}</span>
-        </div>
-        <div className="text-gray-600 dark:text-gray-300 text-sm mb-2">
-          {t.bio}
-        </div>
-        <a
-          href={PROFILE.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-1.5 bg-black text-white rounded hover:bg-primary transition text-sm font-medium shadow"
-        >
-          <FaGithub size={18} aria-hidden="true" /> {t.viewGithub}
-        </a>
-      </div>
-      <h2
-        className={`${CONTAINER} text-4xl md:text-5xl font-bold text-center text-black dark:text-darktext mb-12`}
-      >
-        {t.featuredTitle}{" "}
-        <span className="text-sky-700 dark:text-primary">
-          {t.featuredHighlight}
-        </span>
-      </h2>
-      <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto px-4">
-        {t.intro}
-      </p>
-      <div className={`${CONTAINER} grid grid-cols-1 md:grid-cols-2 gap-8`}>
-        {projects.map((project, idx) => (
-          <motion.div
-            key={project.title}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: idx * 0.08 }}
+      <div className={CONTAINER}>
+        <div className="mb-16 text-center">
+          <h2 className="mb-3 text-4xl font-bold text-black md:text-5xl dark:text-darktext">
+            {t.featuredTitle}{" "}
+            <span className="text-sky-700 dark:text-primary">
+              {t.featuredHighlight}
+            </span>
+          </h2>
+          <p className="mx-auto mb-5 max-w-2xl text-gray-600 dark:text-gray-400">
+            {t.intro}
+          </p>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gray-900 underline-offset-4 hover:underline dark:text-white"
           >
-            <motion.div
-              className="relative bg-white dark:bg-darkbg rounded-2xl shadow-lg overflow-hidden group border border-gray-200 dark:border-gray-700 hover:border-primary/30 transition-colors hover:shadow-xl h-full"
-              whileHover={{ scale: 1.015, y: -3 }}
-              whileTap={{ scale: 0.99 }}
-              transition={{
-                type: "spring",
-                stiffness: 320,
-                damping: 24,
-                mass: 0.6,
-              }}
-            >
-              <div className="h-48 w-full overflow-hidden bg-[#2563eb] flex items-center justify-center relative">
-                {project.featured && (
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="px-2 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full shadow-lg">
-                      {t.featuredBadge}
-                    </span>
-                  </div>
-                )}
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={600}
-                  height={400}
-                  className="object-contain w-full h-full"
-                  draggable={false}
-                  priority={idx === 0}
-                />
-              </div>
-              <div className="p-6 flex flex-col gap-2">
-                <h3 className="text-xl font-semibold text-black dark:text-white mb-1">
-                  {project.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-2 line-clamp-3">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-0.5 bg-primary/10 text-sky-800 dark:text-primary text-xs rounded font-medium"
+            <FaGithub size={16} aria-hidden="true" />@{PROFILE.username}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+
+        <ol className="border-b border-gray-200 dark:border-darkborder">
+          {projects.map((project, idx) => {
+            const primaryHref = project.demo ?? project.github;
+            const image = (
+              <Image
+                src={project.image}
+                alt={project.title}
+                width={900}
+                height={600}
+                draggable={false}
+                priority={idx === 0}
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            );
+            return (
+              <motion.li
+                key={project.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5 }}
+                className="grid items-center gap-8 border-t border-gray-200 py-12 md:grid-cols-[1.1fr_1fr] md:gap-12 dark:border-darkborder"
+              >
+                {/* Screenshot */}
+                <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm dark:border-darkborder dark:bg-darkcard">
+                  {primaryHref ? (
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={project.title}
+                      className="block dark:brightness-90"
                     >
-                      {t}
-                    </span>
-                  ))}
+                      {image}
+                    </a>
+                  ) : (
+                    <div className="dark:brightness-90">{image}</div>
+                  )}
                 </div>
-                {project.features && (
-                  <div className="mb-3">
-                    <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                      {t.keyFeatures}
-                    </h4>
-                    <div className="flex flex-wrap gap-1">
-                      {project.features.map((feature) => (
-                        <span
-                          key={feature}
-                          className="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded"
-                        >
+
+                {/* Details */}
+                <div>
+                  <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                    <span className="tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    {project.featured && (
+                      <span className="text-sky-700 dark:text-primary">
+                        {t.featuredBadge}
+                      </span>
+                    )}
+                  </p>
+                  <h3 className="text-2xl font-bold leading-tight text-gray-900 dark:text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">
+                    {project.description}
+                  </p>
+
+                  <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+                    {project.tech.join(" · ")}
+                  </p>
+
+                  {project.features && (
+                    <ul className="mt-5 grid gap-x-6 gap-y-1.5 text-sm text-gray-700 sm:grid-cols-2 dark:text-gray-300">
+                      {project.features.slice(0, 4).map((feature) => (
+                        <li key={feature} className="flex gap-2">
+                          <Check
+                            size={16}
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                          />
                           {feature}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
+                  )}
+
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-sky-700 px-5 py-2 text-sm font-medium text-white transition hover:bg-sky-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+                      >
+                        {t.liveDemo}
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 px-5 py-2 text-sm font-medium text-gray-800 transition hover:border-gray-900 dark:border-darkborder dark:text-gray-200 dark:hover:border-gray-400"
+                      >
+                        <FaGithub size={16} aria-hidden="true" />
+                        {t.github}
+                      </a>
+                    )}
                   </div>
-                )}
-                <div className="flex gap-3 mt-auto">
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1 bg-sky-700 text-white rounded hover:bg-sky-800 transition text-xs font-semibold shadow"
-                    >
-                      {t.liveDemo}
-                    </a>
-                  )}
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1 border border-primary text-primary rounded hover:bg-primary hover:text-white transition text-xs font-semibold"
-                    >
-                      {t.github}
-                    </a>
-                  )}
                 </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        ))}
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

@@ -98,31 +98,4 @@ export const projects: Project[] = [
       "Dockerized Backend Infrastructure",
     ],
   },
-  {
-    title: "Spotify Clone",
-    image: "/images/projects/spotify.png",
-    description:
-      "A full-featured music streaming platform with manage playlist, user, payment, and admin dashboard.",
-    tech: [
-      "React",
-      "Python",
-      "MySQL",
-      "Flask",
-      "HTML",
-      "CSS",
-      "TypeScript",
-      "Tailwind",
-      "Antd Design",
-      "React Router",
-      "React Query",
-    ],
-    github: "https://github.com/buithachIT/ListenToMusicWeb",
-    features: [
-      "Music Streaming",
-      "Playlist Management",
-      "User Authentication",
-      "Payment Integration",
-      "Admin Dashboard",
-    ],
-  },
 ];

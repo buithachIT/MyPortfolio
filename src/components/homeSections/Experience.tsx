@@ -5,222 +5,159 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { getExperiences } from "@/utils/experience";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, ExternalLink, Award } from "lucide-react";
+import { ArrowRight, Award, Check, MapPin } from "lucide-react";
+import Link from "next/link";
 
 export default function ExperienceSection() {
   const { language } = useLanguage();
   const t = translations[language];
   const experiences = getExperiences(language);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.45,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
-    <section
-      id="experience"
-      className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800"
-    >
+    <section id="experience" className="bg-white py-20 dark:bg-darkbg">
       <div className={CONTAINER}>
-        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-14 text-center"
         >
-          {language === "vn" ? (
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center">
-              Kinh nghiệm{" "}
-              <span className="text-blue-600 dark:text-blue-400 text-4xl md:text-5xl ml-2">
-                làm việc
-              </span>
-            </h2>
-          ) : (
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center">
-              My{" "}
-              <span className="text-blue-600 dark:text-blue-400 text-4xl md:text-5xl ml-2">
-                Experience
-              </span>
-            </h2>
-          )}
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            {t.experience?.subtitle ||
-              "My professional journey and achievements"}
+          <h2 className="mb-3 text-4xl font-bold text-gray-900 md:text-5xl dark:text-white">
+            {t.experience.heading}{" "}
+            <span className="text-sky-700 dark:text-primary">
+              {t.experience.headingHighlight}
+            </span>
+          </h2>
+          <p className="mx-auto max-w-xl text-gray-600 dark:text-gray-400">
+            {t.experience.subtitle}
           </p>
         </motion.div>
 
-        {/* Timeline */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="relative"
-        >
-          {/* Timeline line */}
-          <div className="absolute left-8 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-purple-500 to-orange-500"></div>
-
-          {experiences.map((experience, index) => {
-            const IconComponent = experience.icon;
-            const isEven = index % 2 === 0;
-
+        <ol className="border-b border-gray-200 dark:border-darkborder">
+          {experiences.map((exp, index) => {
+            const isCurrent = /present/i.test(exp.duration);
+            const isFirst = index === 0;
+            const isLast = index === experiences.length - 1;
             return (
-              <motion.div
-                key={experience.id}
-                variants={itemVariants}
-                className={`relative flex items-center mb-12 ${
-                  isEven ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
+              <motion.li
+                key={exp.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: index * 0.05 }}
+                className="group -mx-4 grid gap-4 rounded-2xl border-t border-gray-200 px-4 py-10 transition-colors hover:bg-gray-50 md:grid-cols-[200px_20px_1fr] md:gap-8 dark:border-darkborder dark:hover:bg-darkcard/60"
               >
-                {/* Timeline dot */}
-                <div
-                  className={`absolute left-8 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 rounded-full ${experience.color} shadow-lg z-10`}
-                >
-                  <div className="w-2 h-2 bg-white rounded-full absolute top-1 left-1"></div>
+                {/* When / where */}
+                <div className="text-sm md:sticky md:top-28 md:self-start">
+                  {isCurrent && (
+                    <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                      />
+                      {t.experience.current}
+                    </span>
+                  )}
+                  <p className="font-semibold tabular-nums text-gray-900 dark:text-gray-100">
+                    {exp.duration}
+                  </p>
+                  <p className="mt-1 flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+                    <MapPin size={14} aria-hidden="true" />
+                    {exp.location}
+                  </p>
                 </div>
 
-                {/* Content card */}
-                <div
-                  className={`ml-16 md:ml-0 md:w-5/12 ${
-                    isEven ? "md:mr-auto md:pr-8" : "md:ml-auto md:pl-8"
-                  }`}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.015, y: -3 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 320,
-                      damping: 24,
-                      mass: 0.6,
-                    }}
-                    className="transform-gpu bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700 hover:shadow-2xl transition-shadow duration-200"
-                    style={{ willChange: "transform" }}
-                  >
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`p-3 rounded-xl ${experience.color} text-white`}
-                        >
-                          <IconComponent size={24} />
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                            {experience.position}
-                          </h3>
-                          <p className="text-lg font-semibold text-blue-600 dark:text-blue-400">
-                            {experience.company}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                {/* Timeline rail */}
+                <div aria-hidden="true" className="relative hidden md:block">
+                  <span
+                    className={`absolute left-1/2 w-px -translate-x-1/2 bg-gray-300 dark:bg-darkborder ${
+                      isFirst ? "top-[3.1rem]" : "-top-10"
+                    } ${isLast ? "h-[3.1rem]" : "-bottom-10"}`}
+                  />
+                  <span
+                    className={`absolute left-1/2 top-[2.7rem] h-3 w-3 -translate-x-1/2 rounded-full border-2 transition-transform group-hover:scale-125 ${
+                      isCurrent
+                        ? "border-sky-700 bg-sky-700 ring-4 ring-sky-700/20 dark:border-primary dark:bg-primary dark:ring-primary/20"
+                        : "border-gray-400 bg-white dark:border-gray-500 dark:bg-darkbg"
+                    }`}
+                  />
+                </div>
 
-                    {/* Duration and Location */}
-                    <div className="flex items-center gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
-                      <div className="flex items-center gap-1">
-                        <Calendar size={16} />
-                        <span>{experience.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <MapPin size={16} />
-                        <span>{experience.location}</span>
-                      </div>
-                    </div>
+                {/* What */}
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    {exp.position}
+                  </h3>
+                  <p className="mt-1 font-medium text-sky-700 dark:text-primary">
+                    {exp.company}
+                  </p>
 
-                    {/* Description */}
-                    <div className="mb-4">
-                      <ul className="space-y-2">
-                        {experience.description.map((item, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2 text-gray-700 dark:text-gray-300"
-                          >
-                            <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <span className="text-sm">{item}</span>
+                  <ul className="mt-5 space-y-2.5 text-gray-700 dark:text-gray-300">
+                    {exp.description.map((item, i) => (
+                      <li key={i} className="flex gap-3 leading-relaxed">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-px w-4 shrink-0 bg-gray-400 dark:bg-gray-500"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {exp.achievements.length > 0 && (
+                    <div className="mt-6 rounded-xl border border-gray-200 bg-white p-4 dark:border-darkborder dark:bg-darkcard">
+                      <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                        <Award size={14} aria-hidden="true" />
+                        {t.experience.achievements}
+                      </p>
+                      <ul className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+                        {exp.achievements.map((achievement, i) => (
+                          <li key={i} className="flex gap-2">
+                            <Check
+                              size={16}
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                            />
+                            <span>{achievement}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
+                  )}
 
-                    {/* Technologies */}
-                    <div className="mb-4">
-                      <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
-                        {t.experience?.technologies || "Technologies:"}
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {experience.technologies.map((tech, idx) => (
-                          <span
-                            key={idx}
-                            className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded-full font-medium"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Achievements */}
-                    <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                      <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                        <Award size={16} className="text-yellow-500" />
-                        {t.experience?.achievements || "Key Achievements:"}
-                      </h4>
-                      <div className="space-y-1">
-                        {experience.achievements.map((achievement, idx) => (
-                          <p
-                            key={idx}
-                            className="text-xs text-gray-600 dark:text-gray-400"
-                          >
-                            • {achievement}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
+                  <ul
+                    aria-label={t.experience.technologies}
+                    className="mt-6 flex flex-wrap gap-2"
+                  >
+                    {exp.technologies.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md border border-gray-200 px-2.5 py-1 text-xs font-medium text-gray-600 dark:border-darkborder dark:text-gray-400"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </motion.div>
+              </motion.li>
             );
           })}
-        </motion.div>
+        </ol>
 
-        {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
-          <motion.a
+        <div className="mt-12 text-center">
+          <Link
             href="/contact"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+            className="group inline-flex items-center gap-2 font-medium text-gray-900 underline-offset-4 hover:underline dark:text-white"
           >
-            <span>{t.experience?.workTogether || "Let's Work Together"}</span>
-            <ExternalLink size={20} />
-          </motion.a>
-        </motion.div>
+            {t.experience.workTogether}
+            <ArrowRight
+              size={18}
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
       </div>
     </section>
   );

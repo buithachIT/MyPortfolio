@@ -10,7 +10,7 @@ export default function Logo({ size = 56 }: { size?: number }) {
       width={size}
       height={size}
       priority
-      className="rounded-full shadow-md ring-2 ring-white/60 dark:ring-white/20 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
+      className="rounded-full shadow-md ring-2 ring-white/60 dark:ring-0 dark:brightness-95 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
     />
   );
 }

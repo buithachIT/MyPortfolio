@@ -47,7 +47,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky min-h-20 bg-[#a3d9ff] dark:bg-dusk-gradient w-full top-0 z-50"
+      className="sticky min-h-20 bg-[#a3d9ff] dark:bg-darknav w-full top-0 z-50"
     >
       <div
         className={`${CONTAINER} flex min-h-20 items-center justify-between`}
@@ -97,7 +97,7 @@ export default function Navbar() {
               alt=""
               width={36}
               height={36}
-              className="rounded-full border-2 border-primary shadow hover:scale-105 transition-transform"
+              className="rounded-full border-2 border-primary shadow hover:scale-105 transition-transform dark:brightness-90"
               priority
             />
           </a>
@@ -122,7 +122,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 right-0 bg-[#a3d9ff] dark:bg-dusk-gradient md:hidden shadow-lg"
+            className="absolute top-full left-0 right-0 bg-[#a3d9ff] dark:bg-darknav md:hidden shadow-lg"
           >
             <nav
               aria-label={t.a11y.mainNav}

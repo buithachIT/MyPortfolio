@@ -4,7 +4,7 @@ import PlayMusicSection from "./PlayMusic";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/translations";
 import { motion, useReducedMotion } from "framer-motion";
-import { Moon, Sun } from "lucide-react";
+import { ArrowDown, ArrowRight, Moon, Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,39 +20,62 @@ export default function HeroSection() {
 
   return (
     <>
-      <section className="relative bg-[#a3d9ff] pt-2 dark:bg-dusk-gradient overflow-hidden">
-        {/* Decorative plane: only on wide screens, positioned relative to the section */}
+      <section className="relative bg-day-sky pt-2 dark:bg-night-sky overflow-hidden">
+        {/* Day sky (light mode only): sun glow + soft static clouds */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute right-[6%] top-24"
+          className="pointer-events-none absolute left-[14%] top-12 block h-14 w-14 rounded-full bg-[#fff6c2] shadow-[0_0_70px_28px_rgba(255,240,170,0.75)] dark:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[6%] top-44 hidden opacity-80 md:block dark:opacity-20"
         >
-          <Image src="/maybay.png" alt="" width={100} height={100} />
+          <Image src="/cloud2.png" alt="" width={110} height={110} />
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[8%] top-28 hidden opacity-70 md:block dark:opacity-20"
+        >
+          <Image src="/cloud.png" alt="" width={70} height={110} />
+        </div>
+        {/* Night sky (dark mode only): stars + moon glow */}
+        <div
+          aria-hidden="true"
+          className="stars pointer-events-none absolute inset-x-0 top-0 hidden h-3/4 dark:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[14%] top-12 hidden h-14 w-14 rounded-full bg-[#f4f1de] shadow-[0_0_40px_12px_rgba(244,241,222,0.25)] dark:block"
+        />
 
-        <div className="relative z-30 text-center px-4 pb-32 md:pl-[35%]">
+        <div className="relative z-30 px-4 pb-32 md:pl-[35%]">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="relative z-30 text-center px-4 pt-6 md:pt-10 pb-6 md:pb-20"
+            className="relative z-30 flex flex-col items-center px-4 pt-8 pb-10 text-center md:pt-14 md:pb-16"
           >
-            <h1 className="text-3xl md:text-4xl font-bold text-black dark:text-darktext">
-              {t.hero.greeting}{" "}
-              <span className="font-script text-5xl md:text-6xl align-middle text-sky-800 dark:text-primary">
+            <h1 className="flex flex-col items-center">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/50 px-4 py-1.5 text-sm font-medium tracking-wide text-gray-800 ring-1 ring-black/5 backdrop-blur dark:bg-white/10 dark:text-gray-200 dark:ring-white/10">
+                <Sun
+                  size={16}
+                  aria-hidden="true"
+                  className="block text-yellow-500 dark:hidden"
+                />
+                <Moon
+                  size={16}
+                  aria-hidden="true"
+                  className="hidden text-yellow-300 dark:block"
+                />
+                {t.hero.greeting}
+              </span>
+              <span className="mt-2 px-3 pb-3 pt-1 font-script text-7xl leading-none text-sky-900 md:text-8xl dark:text-white">
                 {t.brand.short}
               </span>
-              <span
-                className="inline-block ml-2 align-middle"
-                aria-hidden="true"
-              >
-                <Sun size={28} className="block dark:hidden text-yellow-500" />
-                <Moon size={28} className="hidden dark:block text-yellow-300" />
-              </span>
             </h1>
-            <p className="text-base md:text-lg text-black dark:text-darktext/90 max-w-md mx-auto mt-2">
+            <p className="mt-1 text-sm font-semibold uppercase tracking-[0.3em] text-gray-800 md:text-base dark:text-gray-200">
               {t.hero.role}
             </p>
-            <p>{t.hero.from}</p>
           </motion.div>
 
           {!reduceMotion && (
@@ -68,14 +91,7 @@ export default function HeroSection() {
               }}
               className="absolute left-0 top-4 z-10 pointer-events-none"
             >
-              <Image
-                src="/cloud3.png"
-                alt=""
-                width={100}
-                height={100}
-                className="hidden dark:block"
-              />
-              <span className="block dark:hidden">
+              <span className="block dark:opacity-25 dark:brightness-90">
                 <Image
                   src="/cloud2.png"
                   alt=""
@@ -98,35 +114,39 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex gap-4 justify-center flex-wrap"
+            className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
           >
             <motion.a
               href="#skills"
               whileTap={{ scale: 0.95 }}
               whileHover={buttonHover}
-              className="px-6 py-2 bg-sky-700 hover:bg-sky-800 dark:bg-white dark:hover:bg-gray-200 dark:text-gray-900 text-white rounded-lg shadow transition cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-sky-700 px-7 py-2.5 font-medium text-white shadow-lg shadow-sky-900/20 transition hover:bg-sky-800 dark:bg-white dark:text-gray-900 dark:shadow-none dark:hover:bg-gray-200"
             >
               {t.hero.skills}
+              <ArrowDown size={16} aria-hidden="true" />
             </motion.a>
 
             <Link href="/contact">
               <motion.div
                 whileTap={{ scale: 0.95 }}
                 whileHover={buttonHover}
-                className="px-6 py-2 border border-sky-800 text-sky-900 rounded-lg dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-gray-900 hover:bg-sky-800 hover:text-white transition cursor-pointer"
+                className="cursor-pointer rounded-full border border-sky-800/60 bg-white/30 px-7 py-2.5 font-medium text-sky-900 backdrop-blur transition hover:bg-sky-800 hover:text-white dark:border-white/40 dark:bg-white/5 dark:text-white dark:hover:bg-white dark:hover:text-gray-900"
               >
                 {t.hero.contact}
               </motion.div>
             </Link>
 
-            <motion.a
+            <a
               href="#experience"
-              whileTap={{ scale: 0.95 }}
-              whileHover={buttonHover}
-              className="px-6 py-2 border border-gray-900 text-gray-900 dark:border-sky-400 dark:text-white rounded-lg shadow hover:bg-gray-900 hover:text-white dark:hover:bg-sky-500 transition cursor-pointer"
+              className="group inline-flex items-center gap-1 px-2 py-2.5 font-medium text-gray-900 underline-offset-4 hover:underline dark:text-gray-100"
             >
               {t.hero.experience}
-            </motion.a>
+              <ArrowRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </a>
           </motion.div>
         </div>
 
@@ -143,6 +163,7 @@ export default function HeroSection() {
             height={150}
             draggable={false}
             priority
+            className="dark:brightness-90"
           />
         </motion.div>
         <div className="absolute left-0 bottom-[70px] w-full h-[160px] md:h-[200px] z-10 pointer-events-none">

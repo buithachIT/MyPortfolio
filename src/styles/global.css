@@ -2,6 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --primary: 14 165 233; /* sky-500 */
+}
+
+.dark {
+  --primary: 56 189 248; /* sky-400: softer on dark backgrounds */
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+/* Night-sky stars for the dark hero (decorative). */
+.stars {
+  background-image:
+    radial-gradient(
+      1.5px 1.5px at 8% 18%,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    ),
+    radial-gradient(1px 1px at 15% 55%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 24% 12%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 33% 40%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(
+      1.5px 1.5px at 41% 22%,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(1px 1px at 52% 8%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 61% 33%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 70% 15%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(
+      1.5px 1.5px at 78% 48%,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(1px 1px at 86% 10%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 93% 30%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 47% 62%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 4% 38%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 97% 58%, rgba(255, 255, 255, 0.5), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stars {
+    animation: twinkle 5s ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
