@@ -8,6 +8,49 @@ import { ArrowDown, ArrowRight, Moon, Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+/** The chibi is split into a body layer and a hand layer (same 500x500 canvas),
+ *  so the hand can rotate around the wrist while the rest stays still. */
+function WavingChibi({ reduceMotion }: { reduceMotion: boolean }) {
+  return (
+    <div className="relative aspect-square w-full dark:brightness-90">
+      <Image
+        src="/chibi-body.png"
+        alt="Nas waving hello"
+        width={500}
+        height={500}
+        draggable={false}
+        priority
+        className="absolute inset-0 h-full w-full"
+      />
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ transformOrigin: "20% 74.4%" }}
+        animate={
+          reduceMotion
+            ? { rotate: 0 }
+            : { rotate: [0, -16, 10, -16, 10, -12, 0] }
+        }
+        transition={{
+          duration: 1.4,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatDelay: 1.6,
+        }}
+      >
+        <Image
+          src="/chibi-hand.png"
+          alt=""
+          width={500}
+          height={500}
+          draggable={false}
+          className="h-full w-full"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
 const buttonHover = {
   scale: 1.05,
   boxShadow: "0 4px 24px rgba(0,0,0,0.10)",
@@ -150,22 +193,9 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ y: 0 }}
-          animate={reduceMotion ? { y: 0 } : { y: [0, -10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute left-1/4 z-0 bottom-[90px] md:bottom-[115px] rotate-6 w-[120px] md:w-[150px]"
-        >
-          <Image
-            src="/chibi-hi.png"
-            alt="chibi"
-            width={150}
-            height={150}
-            draggable={false}
-            priority
-            className="dark:brightness-90"
-          />
-        </motion.div>
+        <div className="absolute left-1/4 z-0 bottom-[90px] md:bottom-[115px] rotate-6 w-[120px] md:w-[150px]">
+          <WavingChibi reduceMotion={!!reduceMotion} />
+        </div>
         <div className="absolute left-0 bottom-[70px] w-full h-[160px] md:h-[200px] z-10 pointer-events-none">
           <svg
             viewBox="0 0 1440 320"
