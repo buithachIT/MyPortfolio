@@ -4,6 +4,45 @@ type LanguageCode = "vn" | "en";
 
 export const getExperiences = (language: LanguageCode) => [
   {
+    id: 4,
+    company: "GeekUp",
+    position: "Product Frontend Intern",
+    duration: "09/2026 - 11/2026",
+    location: "Ho Chi Minh City, Vietnam",
+    description:
+      language === "vn"
+        ? [
+            "Xây dựng landing page và luồng đăng ký bằng Next.js, thiết lập TanStack Query và CI/CD tự động (test, kiểm tra chất lượng code, build, deploy).",
+            "Phát triển nhiều module cho admin app trên Refine.js, trong đó có module lớn nhất gồm wizard nhiều bước, trang chi tiết và timeline; làm lại phân quyền RBAC.",
+            "Thiết lập cơ chế xử lý lỗi (ErrorBoundary) để một lỗi render không làm trắng cả ứng dụng.",
+          ]
+        : [
+            "Built a landing page and sign-up flow with Next.js, and set up TanStack Query and an automated CI/CD pipeline (test, code-quality check, build, deploy).",
+            "Developed several modules for a Refine.js admin app, including its largest one with a multi-step wizard, detail page and timeline; reworked role-based access control.",
+            "Added error handling (ErrorBoundary) so a render error no longer blanks the whole app.",
+          ],
+    technologies: [
+      "Next.js",
+      "Refine.js",
+      "TypeScript",
+      "TanStack Query",
+      "Ant Design",
+      "Playwright",
+    ],
+    achievements:
+      language === "vn"
+        ? [
+            "Giao module lớn trong thời gian thực tập mà không phải sửa code cũ.",
+            "Có test cho các phần logic quan trọng.",
+          ]
+        : [
+            "Delivered a large module during the internship without modifying legacy code.",
+            "Covered key logic with tests.",
+          ],
+    icon: Code2,
+    color: "bg-gradient-to-r from-orange-500 to-amber-600",
+  },
+  {
     id: 1,
     company: "Freelance Software Developer",
     position:

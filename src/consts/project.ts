@@ -11,6 +11,29 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Shop CRM - AI-Powered Order Platform for Facebook Sellers",
+    image: "/images/projects/crm_dosianhtu_mockup.png",
+    description:
+      "An order management platform for fashion shops selling through Facebook Messenger and livestreams. An AI bot reads Messenger chats, extracts orders automatically and sends them to an 80mm thermal printer, so staff stop writing orders by hand. Running in production for a 3-page shop, now evolving into a multi-shop SaaS.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Claude API",
+      "Meta Graph API",
+      "Vercel",
+    ],
+    featured: true,
+    features: [
+      "AI order extraction from Messenger chats",
+      "Live selling: comment capture & one-tap printing",
+      "Customer recognition across live & Messenger",
+      "Multi-shop SaaS with self-serve page connect",
+    ],
+  },
+  {
     title: "Conte Interior - Furniture & Design Showcase",
     image: "/images/projects/conte.png",
     description:

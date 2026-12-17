@@ -50,15 +50,6 @@ export default function ExperienceSection() {
               >
                 {/* When / where */}
                 <div className="text-sm md:sticky md:top-28 md:self-start">
-                  {isCurrent && (
-                    <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                      />
-                      {t.experience.current}
-                    </span>
-                  )}
                   <p className="font-semibold tabular-nums text-gray-900 dark:text-gray-100">
                     {exp.duration}
                   </p>
